@@ -5,7 +5,7 @@ import {
   DescriptionPlot,
   DescriptionPlotDocument,
 } from '../schema/description-plot.schema.js';
-import { BookPlotInput } from '../dto/description-plot.input.js';
+import { BookPlotInput } from '../dto/book-plot.input.js';
 
 @Injectable()
 export class BookPlotRepository {

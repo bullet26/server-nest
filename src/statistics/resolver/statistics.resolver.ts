@@ -1,10 +1,11 @@
-import { Args, Int, Query, Resolver } from '@nestjs/graphql';
+import { Args, Query, Resolver } from '@nestjs/graphql';
 import {
   AuthorsStatisticResponse,
   BooksStatisticResponse,
   Statistic,
 } from '../dto/statistics.dto.js';
 import { StatisticsService } from '../service/statistics.service.js';
+import { ReadStatisticArgs } from '../dto/statistics.args.js';
 
 @Resolver()
 export class StatisticsResolver {
@@ -28,10 +29,7 @@ export class StatisticsResolver {
   @Query(() => [Statistic], {
     description: 'Get read statistic per months, years',
   })
-  getReadStatistic(
-    @Args('label', { type: () => String }) label: string,
-    @Args('year', { type: () => Int, nullable: true }) year?: number,
-  ) {
-    return this.statisticsService.getReadStatistic({ year, label });
+  getReadStatistic(@Args() args: ReadStatisticArgs) {
+    return this.statisticsService.getReadStatistic(args);
   }
 }

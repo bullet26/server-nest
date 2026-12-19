@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { BookPlotRepository } from '../repository/book-plot.repository.js';
-import { BookPlotInput } from '../dto/description-plot.input.js';
+import { BookPlotInput } from '../dto/book-plot.input.js';
 
 @Injectable()
 export class BookPlotService {

@@ -1,20 +1,9 @@
 import { Field, Float, ID, Int, ObjectType } from '@nestjs/graphql';
-
-// Replace these placeholder classes with your real @ObjectType() classes
-@ObjectType()
-class Author {}
-
-@ObjectType()
-class Series {}
-
-@ObjectType()
-class Tags {}
-
-@ObjectType()
-class ReadDate {}
-
-@ObjectType()
-class AllMediaForItem {}
+import { Author } from '../../author/dto/author.dto.js';
+import { Series } from '../../series/dto/series.dto.js';
+import { Tags } from '../../tag/dto/tag.dto.js';
+import { ReadDate } from '../../read-date/dto/read-date.dto.js';
+import { AllMediaForItem } from '../../media/dto/additional-media.dto.js';
 
 @ObjectType({ description: 'Book data type' })
 export class Book {

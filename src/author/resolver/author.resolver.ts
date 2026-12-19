@@ -1,15 +1,13 @@
 import {
   Args,
   Context,
-  ID,
-  Int,
   Mutation,
   Parent,
   Query,
   ResolveField,
   Resolver,
 } from '@nestjs/graphql';
-import { type GraphQLDataLoaders } from '../../dataloaders/dataloaders.factory.js';
+import type { GraphQLDataLoaders } from '../../dataloaders/dataloaders.factory.js';
 import {
   Author,
   AuthorResponse,

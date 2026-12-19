@@ -1,10 +1,8 @@
-import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
-import {
-  BookPlotInput,
-  UpdateBookPlotInput,
-} from '../dto/description-plot.input.js';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { DescriptionPlot } from '../schema/description-plot.schema.js';
 import { BookPlotService } from '../service/book-plot.service.js';
+import { BookPlotByBookIdArgs } from '../dto/args.dto.js';
+import { BookPlotInput, UpdateBookPlotInput } from '../dto/book-plot.input.js';
 
 @Resolver(() => DescriptionPlot)
 export class BookPlotResolver {
@@ -14,9 +12,7 @@ export class BookPlotResolver {
     nullable: true,
     description: 'Get one book plot by id',
   })
-  getOneBookPlot(
-    @Args('bookID', { type: () => ID, nullable: true }) bookID?: string,
-  ) {
+  getOneBookPlot(@Args() { bookID }: BookPlotByBookIdArgs) {
     return this.bookPlotService.getOneBookPlot(bookID);
   }
 

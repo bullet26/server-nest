@@ -1,8 +1,6 @@
 import {
   Args,
   Context,
-  ID,
-  Int,
   Mutation,
   Parent,
   Query,
@@ -11,8 +9,7 @@ import {
 } from '@nestjs/graphql';
 import { BookService } from '../service/book.service.js';
 import { Book, BooksResponse } from '../dto/book.dto.js';
-import { BookSortBy } from '../dto/book-sort-by.enum.js';
-import { BookFilterInput, BookInput } from '../dto/book.input.dto.js';
+import { BookInput } from '../dto/book.input.dto.js';
 import type { GraphQLDataLoaders } from '../../dataloaders/dataloaders.factory.js';
 import { ReadDate } from '../../read-date/dto/read-date.dto.js';
 import { Series } from '../../series/dto/series.dto.js';
@@ -43,8 +40,12 @@ export class BookResolver {
   ) {
     const book = await this.bookService.addBook(input);
 
+    loaders.authorBooksLoader.clear(input.authorID);
+
     if (input.seriesID) {
       loaders.seriesBooksLoader.clear(input.seriesID);
+    } else {
+      loaders.authorBooksWithoutSeriesLoader.clear(input.authorID);
     }
 
     return book;
